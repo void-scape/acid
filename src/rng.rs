@@ -1,4 +1,4 @@
-use crate::{F, An, Process, fmono};
+use crate::{An, Process, fmono};
 
 pub struct Rng {
     seed: u32,
@@ -19,10 +19,7 @@ pub fn rand(seed: u32) -> An<Rng> {
     })
 }
 
-impl Process for Rng {
-    type Input = ();
-    type Output = F<1>;
-
+impl Process<0, 1> for Rng {
     fn reset(&mut self) {
         self.index = self.seed;
         self.xor = Self::XOR;

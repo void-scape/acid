@@ -1,4 +1,4 @@
-use crate::{Config, F, MonoProcess, MonoSrcBound, An, c, fmono, process};
+use crate::{An, Config, F, MonoProcess, Process, c, fmono, process};
 
 pub fn sin() -> An<MonoProcess<impl FnMut(&Config, F<1>) -> F<1>>> {
     let mut phase = 0f64;
@@ -11,7 +11,7 @@ pub fn sin() -> An<MonoProcess<impl FnMut(&Config, F<1>) -> F<1>>> {
     })
 }
 
-pub fn sin_hz(hz: f32) -> An<impl MonoSrcBound> {
+pub fn sin_hz(hz: f32) -> An<impl Process<0, 1>> {
     c(hz) >> sin()
 }
 
@@ -26,6 +26,6 @@ pub fn saw() -> An<MonoProcess<impl FnMut(&Config, F<1>) -> F<1>>> {
     })
 }
 
-pub fn saw_hz(hz: f32) -> An<impl MonoSrcBound> {
+pub fn saw_hz(hz: f32) -> An<impl Process<0, 1>> {
     c(hz) >> saw()
 }

@@ -40,15 +40,15 @@ crate::impl_wrapper_ext! {
 }
 
 #[derive(Clone, Copy)]
-pub struct Seg<Src: Process> {
+pub struct Seg<const IN: usize, const OUT: usize, Src: Process<IN, OUT>> {
     src: Src,
     seg: f64,
     t: f64,
-    retained: Src::Output,
+    retained: F<OUT>,
     init: bool,
 }
 
-impl<Src: Process> Seg<Src> {
+impl<const IN: usize, const OUT: usize, Src: Process<IN, OUT>> Seg<IN, OUT, Src> {
     pub fn new(src: Src, seg: usize) -> Self {
         Self {
             src,
@@ -60,14 +60,11 @@ impl<Src: Process> Seg<Src> {
     }
 }
 
-impl<Src> Process for Seg<Src>
+impl<const IN: usize, const OUT: usize, Src> Process<IN, OUT> for Seg<IN, OUT, Src>
 where
-    Src: Process,
+    Src: Process<IN, OUT>,
 {
-    type Input = Src::Input;
-    type Output = Src::Output;
-
-    fn sample(&mut self, config: &Config, input: Self::Input) -> Self::Output {
+    fn sample(&mut self, config: &Config, input: F<IN>) -> F<OUT> {
         let duration = config.spb / self.seg;
         if !self.init || self.t >= duration {
             self.init = true;
