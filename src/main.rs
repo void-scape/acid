@@ -3,7 +3,6 @@ use acid::Acid;
 fn main() {
     glazer::run(
         Acid::default(),
-        glazer::static_frame_buffer!(800, 800, u32, 0),
         800,
         800,
         handle_input,
@@ -28,7 +27,7 @@ pub fn update_and_render(
         height,
         reloaded,
         ..
-    }: glazer::PlatformUpdate<Acid, u32>,
+    }: glazer::PlatformUpdate<Acid>,
 ) {
     for y in 0..height as u32 {
         for x in 0..width as u32 {
@@ -36,7 +35,7 @@ pub fn update_and_render(
             let green = y % 255;
             let blue = (x * y) % 255;
             let index = y as usize * width + x as usize;
-            frame_buffer[index] = blue | (green << 8) | (red << 16);
+            frame_buffer[index] = glazer::tint::Srgb::from_rgb(red as u8, green as u8, blue as u8);
         }
     }
     if reloaded {
